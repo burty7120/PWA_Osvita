@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Освітній Хаб</title>
+    <meta name="theme-color" content="#4a69ff"/>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="app-container">
+        </main>
+
+    <nav class="bottom-nav">
+        <a href="#vouchers" class="nav-button" id="nav-vouchers">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"></path><path d="M21 14H3"></path><path d="M21 9H3v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"></path><path d="M5 14v4"></path><path d="M19 14v4"></path></svg>
+            <span>Ваучери</span>
+        </a>
+        <a href="#home" class="nav-button home" id="nav-home">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </a>
+        <a href="#profile" class="nav-button" id="nav-profile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Профіль</span>
+        </a>
+    </nav>
+
+    <template id="template-loading">
+        <div class="loading-spinner"></div>
+    </template>
+
+    <template id="template-home">
+        <div class="page-content">
+            <h1 class="page-title">Головна</h1>
+            
+            <h2 class="section-title">Навчальні Модулі</h2>
+            <div class="module-selection">
+                <div class="card" data-module="language">
+                    <h2>Вчимо Українську</h2>
+                    <p>Покращуйте граматику та лексику</p>
+                </div>
+                <div class="card" data-module="history">
+                    <h2>Вчимо Історію</h2>
+                    <p>Дізнайтесь про ключові події</p>
+                </div>
+                <div class="card" data-module="custom" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white;">
+                    <h2 style="color: white;">Власні вивчення</h2>
+                    <p style="color: rgba(255,255,255,0.8);">Створіть свій курс з AI</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Останні Новини</h2>
+            <div class="news-feed" id="news-feed-container"></div>
+        </div>
+    </template>
+
+    
+
+    <template id="template-module-list">
+        <div class="page-content">
+            <h1 class="page-title" id="module-title"></h1>
+            <div class="random-quiz-card card" id="random-quiz-btn">
+                <h3>Випадковий Квіз</h3>
+                <p>Перевірте свої знання з усієї теми</p>
+            </div>
+            <div id="lesson-list-container">
+                </div>
+        </div>
+    </template>
+
+    <template id="template-lesson">
+        <div class="page-content">
+            <h1 class="page-title" id="lesson-title"></h1>
+            <div class="card lesson-content" id="lesson-content-text">
+                </div>
+            <button class="cta-button" id="start-quiz-btn">Пройти тестування</button>
+        </div>
+    </template>
+
+    <template id="template-quiz">
+        <div class="page-content">
+            <h1 class="page-title">Тестування</h1>
+            <div id="quiz-container">
+                </div>
+            <button class="cta-button" id="submit-quiz-btn">Завершити</button>
+        </div>
+    </template>
+    
+    <template id="template-quiz-results">
+        <div class="page-content quiz-results">
+            <h1 class="page-title">Результати</h1>
+            <div class="card">
+                <h2>Ваш Рахунок</h2>
+                <p class="result-item">Правильно: <span class"correct" id="results-correct">0</span></p>
+                <p class="result-item">Неправильно: <span class="incorrect" id="results-incorrect">0</span></p>
+                <p class="result-item">Зароблено балів: <span class="points" id="results-points">0</span></p>
+                <hr style="margin: 20px 0; border: 1px solid var(--border-color);">
+                <p class="result-item">Всього балів: <span id="results-total">0</span></p>
+            </div>
+            <button class="cta-button" id="back-to-home-btn" style="margin-top: 20px;">На головну</button>
+        </div>
+    </template>
+
+
+    <template id="template-profile">
+        <div class="page-content">
+            <h1 class="page-title">Мій Профіль</h1>
+            
+            <div id="auth-forms">
+                <div class="card">
+                    <div id="login-form">
+                        <h3>Вхід</h3>
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Пароль" required>
+                        <button id="login-btn" class="cta-button">Увійти</button>
+                        <p class="auth-toggle">Немає акаунту? <a href="#" id="show-register">Зареєструватись</a></p>
+                    </div>
+                    
+                    <div id="register-form" style="display: none;">
+                        <h3>Реєстрація</h3>
+                        <input type="name" id="register-name" placeholder="Ваше ім'я" required>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <input type="password" id="register-password" placeholder="Пароль" required>
+                        <button id="register-btn" class="cta-button">Створити акаунт</button>
+                        <p class="auth-toggle">Вже є акаунт? <a href="#" id="show-login">Увійти</a></p>
+                    </div>
+                    <div id="auth-error" class="error-message" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div id="user-info" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="user-avatar"></div>
+                    <div class="profile-info">
+                        <h2 id="user-name"></h2>
+                        <p id="user-email"></p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="value points" id="user-points">0</div>
+                        <div class="label">Бали</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="value correct" id="user-correct">0</div>
+                        <div class="label">Правильно</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="value incorrect" id="user-incorrect">0</div>
+                        <div class="label">Неправильно</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Мої Ваучери</h2>
+                <div class="my-voucher-list" id="my-vouchers-container">
+                    </div>
+
+                <button id="logout-btn" class="cta-button secondary" style="margin-top: 20px;">Вийти</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-vouchers">
+        <div class="page-content">
+            <h1 class="page-title">Крамниця Ваучерів</h1>
+            <div id="voucher-list-container">
+                </div>
+            <div id="voucher-message" class="success-message" style="display:none;"></div>
+        </div>
+    </template>
+
+    <template id="template-custom-modules">
+        <div class="page-content">
+            <h1 class="page-title">Мої Теми</h1>
+            
+            <button class="cta-button" id="create-topic-btn" style="margin-bottom: 20px;">+ Створити нову тему</button>
+            
+            <div id="custom-modules-list">
+                </div>
+            
+            <div class="modal-overlay" id="create-modal">
+                <div class="modal-content">
+                    <h2 style="margin-bottom: 20px;">Нова тема</h2>
+                    
+                    <label style="display:block; margin-bottom:5px; color: var(--text-color-light);">Що хочете вивчити?</label>
+                    <input type="text" id="new-topic-name" placeholder="Наприклад: Основи Python, Історія Риму...">
+                    
+                    <label style="display:block; margin-bottom:5px; color: var(--text-color-light);">Кількість розділів</label>
+                    <select id="new-topic-chapters" class="custom-select">
+                        <option value="1">1 розділ</option>
+                        <option value="2">2 розділи</option>
+                        <option value="3" selected>3 розділи</option>
+                        <option value="4">4 розділи</option>
+                        <option value="5">5 розділів</option>
+                    </select>
+
+                    <div class="modal-buttons">
+                        <button class="cta-button secondary cancel-btn" id="modal-cancel">Відміна</button>
+                        <button class="cta-button" id="modal-submit">Створити</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="template-custom-lessons">
+        <div class="page-content">
+            <h1 class="page-title" id="custom-module-title">Завантаження...</h1>
+            
+            <div class="random-quiz-card card" id="custom-random-quiz-btn" style="background: linear-gradient(45deg, #00b894, #00cec9); color: white; border: none;">
+                <h3 style="color: white;">Екзамен по темі</h3>
+                <p style="color: rgba(255,255,255,0.9);">10 питань по всім урокам цієї теми</p>
+            </div>
+
+            <div id="custom-lesson-list">
+                </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
