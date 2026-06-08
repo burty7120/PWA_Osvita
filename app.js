@@ -2,13 +2,13 @@
     "use strict";
 
     // 1. НАЛАШТУВАННЯ
-    const API_URL = "https://flaskpwa123-production-c172.up.railway.app/api";
+    const API_URL = "лінк на бек";
 
     const appContainer = document.getElementById('app-container');
     const navButtons = document.querySelectorAll('.nav-button');
     
     let state = {
-        currentUser: null, // { name, email, points, correct_answers, incorrect_answers }
+        currentUser: null, 
         currentQuiz: [],
         currentAnswers: {} 
     };
@@ -51,14 +51,14 @@
             case hash.startsWith('#module/'):
                 renderModuleListPage(hash.split('/')[1]);
                 break;
-            // --- НОВІ РОУТИ ---
+
             case hash === '#custom-modules':
                 renderCustomModulesPage();
                 break;
-            case hash.startsWith('#custom-topic/'): // Перегляд уроків конкретної теми
+            case hash.startsWith('#custom-topic/'): 
                 renderCustomTopicPage(hash.split('/')[1]);
                 break;
-            // ------------------
+
             case hash.startsWith('#lesson/'):
                 renderLessonPage(hash.split('/')[1]);
                 break;
@@ -66,14 +66,14 @@
                 renderQuizPage(hash.split('/')[1]);
                 break;
             case hash.startsWith('#random-quiz/'):
-                renderQuizPage(null, hash.split('/')[1]); // Це для стандартних
+                renderQuizPage(null, hash.split('/')[1]); 
                 break;
-            // --- НОВИЙ РОУТ ДЛЯ КВІЗУ ПО ВЛАСНІЙ ТЕМІ ---
+
             case hash.startsWith('#custom-quiz-all/'):
-                // Передаємо null як lessonId, але третім параметром ID кастомної теми
+               
                 renderQuizPage(null, null, hash.split('/')[1]); 
                 break;
-            // ---------------------------------------------
+
             case hash.startsWith('#results'):
                 renderQuizResultsPage();
                 break;
@@ -99,7 +99,7 @@
         renderPage('template-loading');
     }
 
-    // 4. РЕНДЕРІНГ СТОРІНОК (ОНОВЛЕНО renderQuizPage)
+    // 4. РЕНДЕРІНГ СТОРІНОК
 
     async function renderHomePage() {
         const page = renderPage('template-home');
@@ -186,7 +186,7 @@
     }
 
     // -------------------------------------------------
-    // ФУНКЦІЯ ОНОВЛЕНА (Підтримує власні теми)
+    // ФУНКЦІЯ ОНОВЛЕНА 
     // -------------------------------------------------
     async function renderQuizPage(lessonId, moduleType = null, customModuleId = null) {
         if (!state.currentUser) {
@@ -266,16 +266,16 @@
                 quizContainer.appendChild(questionEl);
             });
             
-            // Показуємо кнопку завершення
+
             submitBtn.style.display = 'block';
             
-            // Слухач змін відповідей
+   
             quizContainer.addEventListener('change', (e) => {
                 const target = e.target;
                 const questionIndex = target.name.replace('q', '');
                 state.currentAnswers[questionIndex] = target.value;
                 
-                // Підсвітка вибраного варіанту
+         
                 if (target.type === 'radio') {
                     const parentLabel = target.closest('.option');
                     if (parentLabel) {
@@ -303,7 +303,7 @@
         
         const results = state.lastQuizResult;
         if (!results) {
-            window.location.hash = '#home'; // Немає результатів, йдемо додому
+            window.location.hash = '#home'; 
             return;
         }
         
@@ -314,7 +314,7 @@
         
         page.querySelector('#back-to-home-btn').addEventListener('click', () => window.location.hash = '#home');
         
-        // Очищуємо результати
+
         delete state.lastQuizResult;
     }
 
@@ -341,14 +341,14 @@
             errorEl.style.display = 'none';
         });
 
-        // Обробники кнопок
+  
         page.querySelector('#register-btn').addEventListener('click', handleRegister);
         page.querySelector('#login-btn').addEventListener('click', handleLogin);
         page.querySelector('#logout-btn').addEventListener('click', handleLogout);
 
-        updateProfileUI(); // Оновлюємо UI (показуємо форму або профіль)
+        updateProfileUI();
         
-        // Якщо юзер залогінений, завантажуємо його ваучери
+       
         if (state.currentUser) {
             loadMyVouchers();
         }
@@ -366,7 +366,7 @@
             listContainer.innerHTML = '';
             vouchers.forEach(v => {
                 const voucherEl = document.createElement('div');
-                voucherEl.className = 'card voucher-item'; // Використовуємо .card
+                voucherEl.className = 'card voucher-item'; 
                 voucherEl.innerHTML = `
                     <img src="${v.image_url}" alt="${v.partner_name}">
                     <div class="voucher-info">
@@ -394,7 +394,7 @@
         }
     }
 
-    // --- НОВІ ФУНКЦІЇ ДЛЯ CUSTOM MODULES ---
+
 
     async function renderCustomModulesPage() {
         if (!state.currentUser) {
@@ -435,24 +435,24 @@
             `;
 
             try {
-                // Викликаємо API для генерації
+             
                 await apiFetch('/generate-custom-module', 'POST', { 
                     topic: topic, 
                     chapters_count: chapters 
                 });
                 
-                // Перезавантажуємо список після успіху
+
                 renderCustomModulesPage(); 
             } catch (error) {
                 alert("Помилка генерації: " + error.message);
-                renderCustomModulesPage(); // Повертаємось назад
+                renderCustomModulesPage(); 
             }
         });
 
-        // Завантаження списку існуючих тем
+
         try {
             listContainer.innerHTML = '<div class="loading-spinner"></div>';
-            const modules = await apiFetch('/my-custom-modules'); // Цей endpoint має повернути список тем юзера
+            const modules = await apiFetch('/my-custom-modules'); 
             
             listContainer.innerHTML = '';
             if (modules.length === 0) {
@@ -481,15 +481,15 @@
         const listContainer = page.querySelector('#custom-lesson-list');
         const titleEl = page.querySelector('#custom-module-title');
         
-        // Кнопка загального квізу
+
         page.querySelector('#custom-random-quiz-btn').addEventListener('click', () => {
             window.location.hash = `#custom-quiz-all/${moduleId}`;
         });
 
         try {
-            // Отримуємо уроки конкретної теми
+        
             const data = await apiFetch(`/custom-module-details/${moduleId}`);
-            titleEl.textContent = data.title; // Назва теми
+            titleEl.textContent = data.title; 
 
             listContainer.innerHTML = '';
             data.lessons.forEach(lesson => {
@@ -497,7 +497,7 @@
                 lessonEl.className = 'card';
                 lessonEl.textContent = lesson.title;
                 lessonEl.style.cursor = 'pointer';
-                // Використовуємо той самий роут #lesson, припускаючи що ID унікальні
+                
                 lessonEl.addEventListener('click', () => window.location.hash = `#lesson/${lesson.id}`);
                 listContainer.appendChild(lessonEl);
             });
@@ -513,10 +513,10 @@
         try {
             const data = await apiFetch('/profile');
             state.currentUser = data;
-            // Зберігаємо свіжі дані профілю для офлайну
+         
             localStorage.setItem('cached_user', JSON.stringify(data));
         } catch (error) {
-            // Якщо сталася помилка (наприклад, немає інтернету), шукаємо дані в кеші
+      
             const cachedUser = localStorage.getItem('cached_user');
             if (cachedUser && localStorage.getItem('user_id')) {
                 state.currentUser = JSON.parse(cachedUser);
@@ -526,7 +526,7 @@
             }
         }
         
-        // Оновлюємо UI, якщо ми на сторінці профілю
+
         if (window.location.hash === '#profile') {
             updateProfileUI();
         }
@@ -608,7 +608,7 @@
 
     async function submitQuiz() {
         try {
-            // <--- ДОДАНО: Формуємо об'єкт з відповідями юзера ТА правильними відповідями
+      
             const answersPayload = {};
             state.currentQuiz.forEach((q, index) => {
                 answersPayload[index] = {
@@ -618,17 +618,17 @@
             });
 
             const result = await apiFetch('/submit-quiz', 'POST', {
-                answers: answersPayload // <--- ЗМІНЕНО: відправляємо новий формат
+                answers: answersPayload 
             });
             
-            // Оновлюємо бали локально
+       
             if (state.currentUser) {
                 state.currentUser.points = result.new_total_points;
                 state.currentUser.correct_answers += result.correct_count;
                 state.currentUser.incorrect_answers += result.incorrect_count;
             }
             
-            // Зберігаємо результат для сторінки #results
+         
             state.lastQuizResult = result;
             window.location.hash = '#results';
             
@@ -662,7 +662,7 @@
     
     async function loadMyVouchers() {
         const container = document.getElementById('my-vouchers-container');
-        if (!container) return; // Не на сторінці профілю
+        if (!container) return;
         
         container.innerHTML = '<div class="loading-spinner"></div>';
         try {
@@ -674,7 +674,7 @@
             }
             myVouchers.forEach(v => {
                 const voucherEl = document.createElement('div');
-                voucherEl.className = 'card voucher-item my-voucher-list'; // Стилізуємо як картку
+                voucherEl.className = 'card voucher-item my-voucher-list'; 
                 voucherEl.innerHTML = `
                     <img src="${v.image_url}" alt="${v.partner_name}">
                     <div class="voucher-info">
@@ -707,7 +707,7 @@
         }
         
         try {
-            // Спроба зробити реальний запит до сервера
+
             const response = await fetch(url, options);
             const data = await response.json(); 
             
@@ -715,8 +715,7 @@
                 throw new Error(data.error || `Помилка ${response.status}`);
             }
             
-            // НОВЕ: Якщо це GET-запит (отримання новин, уроків тощо) і він успішний, 
-            // зберігаємо результат у localStorage як резервну копію!
+
             if (method === 'GET') {
                 localStorage.setItem(`offline_cache_${endpoint}`, JSON.stringify(data));
             }
@@ -724,17 +723,17 @@
             return data;
             
         } catch (error) {
-            // НОВЕ: Якщо немає інтернету (fetch впав), шукаємо дані в нашій "заначці"
+            
             if (method === 'GET') {
                 const cachedData = localStorage.getItem(`offline_cache_${endpoint}`);
                 if (cachedData) {
                     console.log(`[ОФЛАЙН] Віддаємо збережені дані для: ${endpoint}`);
-                    return JSON.parse(cachedData); // Повертаємо кеш так, ніби це відповідь сервера
+                    return JSON.parse(cachedData); 
                 }
             }
             
             console.error(`Помилка API (${endpoint}):`, error);
-            // Виводимо більш зрозумілу помилку, якщо і інтернету немає, і кеш порожній
+         
             throw new Error('Немає з\'єднання з сервером. Перевірте інтернет.'); 
         }
     }
